@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fitur Pencarian Traksaksi (Aplikasi Point-of-Sale (POS) kedai kopi)
+Nama Anggota:
+- Dean Akmal (103022530001)
+- Muhammad Fakhry Ardiansyah (103022500030)
 
-## Getting Started
+# Deskripsi Studi Kasus
+Maven Roaster adalah kedai kopi yang setiap pembeliannya dicatat sebagai satu baris transaksi.
 
-First, run the development server:
+# Permasalahan 
+Pemilik kedai sering menerima komplain pelanggan, misalnya salah pesanan, selisih harga, atau struk yang tidak sesuai. Untuk menanganinya, pemilik harus menelusuri detail transaksi (tanggal, cabang, produk) berdasarkan transaction_id dari struk pelanggan. Jika pencarian dilakukan manual atau dengan cara yang tidak efisien pada ratusan ribu data, penanganan komplain menjadi lambat dan mengurangi kepuasan pelanggan.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+# Rumusan Masalah
+- Bagaimana membangun fitur pencarian transaksi berdasarkan transaction_id pada data berskala besar?
+- Algoritma pencarian apa yang cocok, dan bagaimana perbedaan kinerjanya (jumlah perbandingan dan waktu eksekusi) saat ukuran data bertambah?
+- Kapan Linear Search sudah cukup, dan kapan Binary Search lebih menguntungkan jika biaya pengurutan di depan ikut diperhitungkan?
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+# Batasan dan pendekatan
+- Pencarian hanya berdasarkan transaction_id (pencarian tunggal, bukan rentang).
+- Dua algoritma dibandingkan: Linear Search (iteratif) pada data apa adanya, dan Binary Search (rekursif) pada data yang sudah diurutkan berdasarkan transaction_id.
+- Keduanya diimplementasikan sendiri tanpa fungsi pencarian bawaan bahasa, dan diakses lewat satu kontrak yang sama (Strategy Pattern) agar bisa ditukar tanpa mengubah kode pemanggil.
+- Aplikasi menampilkan jumlah langkah (perbandingan) pada setiap pencarian.
+- Pengujian memakai sampel data berukuran n = 100 sampai 1000 dari dataset, dengan skenario best, average, dan worst case.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+  
+  
