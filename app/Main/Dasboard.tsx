@@ -15,7 +15,6 @@ export default function Dashboard() {
       setLoading(true);
       setError("");
       const method = useBinary ? "binary" : "linear";
-      setResult(await searchTransaction(method, Number(query)));
       const res = await searchTransaction(method, Number(query));
       console.log("HASIL API:", res);
       setResult(res);
@@ -74,7 +73,7 @@ export default function Dashboard() {
           {/* Info + toggle */}
           <div className="mx-auto mt-2 flex max-w-2xl items-center justify-between">
             <p className="text-xs text-gray-700">
-              {result ? `Search finished in ${result.running_time}` : error}
+              {result ? `Search finished in ${result.running_time} μs` : error}
             </p>
             <div className="flex items-center gap-2 text-xs font-semibold text-[#4A2523]">
               <span>Binary</span>
@@ -85,7 +84,7 @@ export default function Dashboard() {
               >
                 <span
                   className={`absolute top-0.5 h-4 w-4 rounded-full bg-gray-200 transition-all ${
-                    useBinary ? "left-0.5" : "left-[22px]"
+                    useBinary ? "left-0.5" : "left-5.5"
                   }`}
                 />
               </button>
