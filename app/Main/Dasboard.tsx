@@ -10,24 +10,29 @@ export default function Dashboard() {
   const [error, setError] = useState("");
 
   const handleSearch = async () => {
-    if (!query) return;
-    try {
-      setLoading(true);
-      setError("");
-      const method = useBinary ? "binary" : "linear";
-      const res = await searchTransaction(method, Number(query));
-      console.log("HASIL API:", res);
-      setResult(res);
-    } catch (e) {
-      setResult(null);
-      setError((e as Error).message);
-    } finally {
-      setLoading(false);
-    }
-  };
+  if (!query) return;
+  try {
+    setLoading(true);
+    setError("");
+    const method = useBinary ? "binary" : "linear";
+    console.log("Metode:", method, "| URL:", `http://localhost:8080/${method}/${query}`);
+    const res = await searchTransaction(method, Number(query));
+    console.log("HASIL API:", res);
+    setResult(res);
+  } catch (e) {
+    setResult(null);
+    setError((e as Error).message);
+  } finally {
+    setLoading(false);
+  }
+};
 
   const money = (n?: number) => (n == null ? "-" : "$" + n.toFixed(2));
-
+  const formatTime = (us: number) => {
+  if (us < 1) return `${(us * 1000).toFixed(0)} ns`;
+  if (us < 1000) return `${us.toFixed(2)} µs`;
+  return `${(us / 1000).toFixed(2)} ms`;
+  };
   return (
     <div className="flex h-screen w-full overflow-hidden bg-white">
       {/* Sidebar */}
@@ -73,8 +78,20 @@ export default function Dashboard() {
           {/* Info + toggle */}
           <div className="mx-auto mt-2 flex max-w-2xl items-center justify-between">
             <p className="text-xs text-gray-700">
-              {result ? `Search finished in ${result.running_time} μs` : error}
-            </p>
+                {result ? (
+                  <>
+                    <span className="font-semibold text-[#4A2523]">
+                      {useBinary ? "Binary" : "Linear"} Search
+                    </span>{" "}
+                    menemukan Transaction #{result.data.transaction_id} dalam{" "}
+                    <span className="font-semibold text-[#4A2523]">
+                      {formatTime(result.running_time)}
+                    </span>
+                  </>
+                ) : (
+                  error
+                )}
+              </p>
             <div className="flex items-center gap-2 text-xs font-semibold text-[#4A2523]">
               <span>Binary</span>
               <button
