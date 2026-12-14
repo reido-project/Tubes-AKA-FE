@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { searchTransaction, SearchResponse } from "@/src/api/transactions";
 
 export default function Dashboard() {
@@ -42,9 +43,16 @@ export default function Dashboard() {
           <br />
           Roaster
         </h1>
-        <button className="mt-8 w-full rounded-full bg-[#4A2523] px-4 py-2 text-left text-xs text-white">
+        <button className="mt-12 w-full rounded-full bg-[#4A2523] px-4 py-2 text-left text-xs text-white">
           Dashboard
         </button>
+        <Link
+        href = "/adr"
+        >
+        <button className="mt-4 w-full rounded-full bg-[#4A2523] px-4 py-2 text-left text-xs text-white" >
+          Mini ADR
+        </button>
+        </Link>
       </aside>
 
       {/* Main */}

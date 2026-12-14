@@ -1,5 +1,5 @@
 
 import Dashboard from "./Main/Dasboard";
-export default function Home() {
+export default function Page() {
   return <Dashboard/>
 }
